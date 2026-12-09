@@ -1,0 +1,9 @@
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+bots_old_*
+Customize_old_*
