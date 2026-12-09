@@ -333,6 +333,26 @@ M.Counters = {
         'npc_dota_hero_phantom_lancer', 'npc_dota_hero_chaos_knight', 'npc_dota_hero_slark',
         'npc_dota_hero_life_stealer', 'npc_dota_hero_juggernaut',
     },
+    npc_dota_hero_bane = {
+        'npc_dota_hero_abaddon', 'npc_dota_hero_slark', 'npc_dota_hero_oracle',
+        'npc_dota_hero_silencer', 'npc_dota_hero_phantom_lancer', 'npc_dota_hero_chaos_knight',
+        'npc_dota_hero_naga_siren', 'npc_dota_hero_juggernaut', 'npc_dota_hero_life_stealer',
+        'npc_dota_hero_rubick',
+    },
+    npc_dota_hero_shadow_demon = {
+        'npc_dota_hero_silencer', 'npc_dota_hero_phantom_lancer', 'npc_dota_hero_naga_siren',
+        'npc_dota_hero_slark', 'npc_dota_hero_life_stealer', 'npc_dota_hero_juggernaut',
+        'npc_dota_hero_nyx_assassin',
+    },
+    npc_dota_hero_abaddon = {
+        'npc_dota_hero_ancient_apparition', 'npc_dota_hero_shadow_demon', 'npc_dota_hero_outworld_destroyer',
+        'npc_dota_hero_doom_bringer', 'npc_dota_hero_ursa', 'npc_dota_hero_slark',
+        'npc_dota_hero_viper',
+    },
+    npc_dota_hero_omniknight = {
+        'npc_dota_hero_shadow_demon', 'npc_dota_hero_oracle', 'npc_dota_hero_invoker',
+        'npc_dota_hero_silencer', 'npc_dota_hero_doom_bringer', 'npc_dota_hero_sven',
+    },
 }
 
 -- Curated ally lane & teamfight combo synergies (bidirectional)
@@ -472,6 +492,38 @@ M.Synergies = {
         'npc_dota_hero_phantom_assassin', 'npc_dota_hero_sven', 'npc_dota_hero_juggernaut',
         'npc_dota_hero_troll_warlord', 'npc_dota_hero_ursa', 'npc_dota_hero_faceless_void',
         'npc_dota_hero_witch_doctor', 'npc_dota_hero_invoker',
+    },
+    npc_dota_hero_bane = {
+        'npc_dota_hero_mirana', 'npc_dota_hero_juggernaut', 'npc_dota_hero_phantom_assassin',
+        'npc_dota_hero_ursa', 'npc_dota_hero_sven', 'npc_dota_hero_chaos_knight',
+        'npc_dota_hero_slark', 'npc_dota_hero_lina', 'npc_dota_hero_invoker',
+        'npc_dota_hero_razor', 'npc_dota_hero_mars', 'npc_dota_hero_axe',
+        'npc_dota_hero_nevermore',
+    },
+    npc_dota_hero_mirana = {
+        'npc_dota_hero_bane', 'npc_dota_hero_shadow_demon', 'npc_dota_hero_centaur',
+        'npc_dota_hero_mars', 'npc_dota_hero_axe', 'npc_dota_hero_slardar',
+        'npc_dota_hero_sand_king', 'npc_dota_hero_tidehunter',
+    },
+    npc_dota_hero_shadow_demon = {
+        'npc_dota_hero_mirana', 'npc_dota_hero_lina', 'npc_dota_hero_leshrac',
+        'npc_dota_hero_luna', 'npc_dota_hero_chaos_knight', 'npc_dota_hero_mars',
+        'npc_dota_hero_centaur',
+    },
+    npc_dota_hero_disruptor = {
+        'npc_dota_hero_juggernaut', 'npc_dota_hero_sven', 'npc_dota_hero_ursa',
+        'npc_dota_hero_faceless_void', 'npc_dota_hero_mars', 'npc_dota_hero_axe',
+        'npc_dota_hero_tidehunter', 'npc_dota_hero_phantom_assassin',
+    },
+    npc_dota_hero_snapfire = {
+        'npc_dota_hero_mars', 'npc_dota_hero_centaur', 'npc_dota_hero_axe',
+        'npc_dota_hero_tidehunter', 'npc_dota_hero_faceless_void', 'npc_dota_hero_slardar',
+        'npc_dota_hero_magnataur',
+    },
+    npc_dota_hero_skywrath_mage = {
+        'npc_dota_hero_legion_commander', 'npc_dota_hero_axe', 'npc_dota_hero_mars',
+        'npc_dota_hero_centaur', 'npc_dota_hero_faceless_void', 'npc_dota_hero_slardar',
+        'npc_dota_hero_tidehunter',
     },
 }
 

@@ -1,6 +1,6 @@
 local a={}
-a.forkVersion="0.1.0"
+a.forkVersion="0.1.1"
 a.baseVersion="0.7.41"
-a.number="Megas Fork v0.1.0 (OHA 0.7.41)"
-a.recentChangeLogs={"OHA — Megas Fork v0.1.0"}
+a.number="Megas Fork v0.1.1 (OHA 0.7.41)"
+a.recentChangeLogs={"OHA — Megas Fork v0.1.1"}
 return a
