@@ -47,3 +47,8 @@
 
 - Prevent pos 4/5 supports from stealing core farm (attacks, spells, camps), reserve 1 Smoke of Deceit for humans, and add Smoke Gank Commander follow/protect/focus mode
 
+
+## [v0.1.3] - 2026-12-10
+
+- Fix support freeze from AttackUnit override, add active support denies, and add instant tower-dive & laning ally rescue (including human players)
+
