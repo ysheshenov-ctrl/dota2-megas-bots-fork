@@ -32,11 +32,15 @@ local function _isAllyCoreNearLoc(bot,loc,radius)
         if ally~=nil and ally~=bot and ally:IsAlive() and not ally:IsIllusion() then
             local ok,pos=pcall(role.GetPosition,ally)
             if ok and pos~=nil and pos<=3 then
-                local aLoc=ally:GetLocation()
-                if aLoc~=nil then
-                    local dx=aLoc.x-loc.x
-                    local dy=aLoc.y-loc.y
-                    if dx*dx+dy*dy<=r2 then return true end
+                local hpOk=(ally:GetMaxHealth()>0 and (ally:GetHealth()/ally:GetMaxHealth())>0.25)
+                local notRetreating=(not ally:IsBot()) or (ally:GetActiveMode()~=BOT_MODE_RETREAT)
+                if hpOk and notRetreating then
+                    local aLoc=ally:GetLocation()
+                    if aLoc~=nil then
+                        local dx=aLoc.x-loc.x
+                        local dy=aLoc.y-loc.y
+                        if dx*dx+dy*dy<=r2 then return true end
+                    end
                 end
             end
         end
@@ -74,31 +78,62 @@ local _allowedSupportAbilities={
     earth_spirit_rolling_boulder=true,dawnbreaker_solar_guardian=true,
     pugna_nether_ward=true,venomancer_plague_ward=true,marci_rebound=true,
 }
+local function _isNearEnemyBase(unit)
+    local ancient=GetAncient(GetOpposingTeam())
+    if ancient~=nil and ancient:IsAlive() then
+        local loc=ancient:GetLocation()
+        if loc~=nil and GetUnitToLocationDistance(unit,loc)<=2800 then return true end
+    end
+    return false
+end
+local function _isStealableCreep(bot,unit)
+    if unit==nil or not unit:CanBeSeen() or not unit:IsAlive() then return false end
+    if unit:GetTeam()==bot:GetTeam() then return false end
+    if unit:IsHero() or unit:IsBuilding() then return false end
+    if not unit:IsCreep() then return false end
+    local uname=unit:GetUnitName()
+    if uname==nil then return false end
+    if string.find(uname,'npc_dota_creep_',1,true)~=nil then return true end
+    if string.find(uname,'npc_dota_neutral_',1,true)~=nil then return true end
+    return unit:GetTeam()==TEAM_NEUTRAL
+end
+local function _shouldBlockSupportAttackCreep(bot,target)
+    if DotaTime()>=28*60 then return false end
+    if target==nil or not _isSupportBot(bot) then return false end
+    if _isNearOwnBase(bot) or _isNearEnemyBase(bot) then return false end
+    if not _isStealableCreep(bot,target) then return false end
+    local tLoc=target:GetLocation()
+    if tLoc==nil then return false end
+    local rad=(DotaTime()<15*60)and 1050 or 850
+    return _isAllyCoreNearLoc(bot,tLoc,rad)
+end
 local function _shouldBlockSupportSpellOnEntity(bot,ability,target)
-    if DotaTime()>=10*60 then return false end
+    if DotaTime()>=25*60 then return false end
     if ability==nil or target==nil then return false end
-    if not _isSupportBot(bot) or _isNearOwnBase(bot) then return false end
+    if not _isSupportBot(bot) or _isNearOwnBase(bot) or _isNearEnemyBase(bot) then return false end
     local abName=ability:GetName()
     if abName==nil or string.sub(abName,1,5)=='item_' or _allowedSupportAbilities[abName] then return false end
-    if not _isEnemyLaneCreep(target) then return false end
+    if not _isStealableCreep(bot,target) then return false end
     local tLoc=target:GetLocation()
     if tLoc==nil then return false end
     if _isEnemyHeroNearLoc(bot,tLoc,550) then return false end
-    return _isAllyCoreNearLoc(bot,tLoc,850)
+    local rad=(DotaTime()<15*60)and 1050 or 900
+    return _isAllyCoreNearLoc(bot,tLoc,rad)
 end
 local function _shouldBlockSupportSpellOnLocation(bot,ability,loc)
-    if DotaTime()>=10*60 then return false end
+    if DotaTime()>=25*60 then return false end
     if ability==nil or loc==nil then return false end
-    if not _isSupportBot(bot) or _isNearOwnBase(bot) then return false end
+    if not _isSupportBot(bot) or _isNearOwnBase(bot) or _isNearEnemyBase(bot) then return false end
     local abName=ability:GetName()
     if abName==nil or string.sub(abName,1,5)=='item_' or _allowedSupportAbilities[abName] then return false end
     if bot:GetActiveMode()==BOT_MODE_RETREAT then return false end
     if _isEnemyHeroNearLoc(bot,loc,650) then return false end
-    if not _isAllyCoreNearLoc(bot,loc,850) then return false end
-    local creeps=bot:GetNearbyLaneCreeps(1600,true)
+    local rad=(DotaTime()<15*60)and 1050 or 900
+    if not _isAllyCoreNearLoc(bot,loc,rad) then return false end
+    local creeps=bot:GetNearbyCreeps(1600,true)
     if creeps==nil or #creeps==0 then return false end
     for _,cr in ipairs(creeps) do
-        if _isEnemyLaneCreep(cr) then
+        if _isStealableCreep(bot,cr) then
             local cLoc=cr:GetLocation()
             if cLoc~=nil then
                 local dx=cLoc.x-loc.x
@@ -109,7 +144,7 @@ local function _shouldBlockSupportSpellOnLocation(bot,ability,loc)
     end
     return false
 end
-function CDOTA_Bot_Script:Action_AttackUnit(aH,aI)if aH==nil then log("[OVERRIDE] Action_AttackUnit nil target for %s\n%s",tostring(self and self:GetUnitName()),e(2))return end;return aG(self,aH,aI)end;
+function CDOTA_Bot_Script:Action_AttackUnit(aH,aI)if aH==nil then log("[OVERRIDE] Action_AttackUnit nil target for %s\n%s",tostring(self and self:GetUnitName()),e(2))return end;local ok,blk=pcall(_shouldBlockSupportAttackCreep,self,aH)if ok and blk then return end;return aG(self,aH,aI)end;
 if CDOTA_Bot_Script.Action_UseAbilityOnEntity then local _origUE=CDOTA_Bot_Script.Action_UseAbilityOnEntity;function CDOTA_Bot_Script:Action_UseAbilityOnEntity(av,aH)if av==nil or av:IsHidden() then return nil end;local ok,blk=pcall(_shouldBlockSupportSpellOnEntity,self,av,aH)if ok and blk then return nil end;return _origUE(self,av,aH)end end;
 if CDOTA_Bot_Script.ActionQueue_UseAbilityOnEntity then local _origQUE=CDOTA_Bot_Script.ActionQueue_UseAbilityOnEntity;function CDOTA_Bot_Script:ActionQueue_UseAbilityOnEntity(av,aH)if av==nil or av:IsHidden() then return nil end;local ok,blk=pcall(_shouldBlockSupportSpellOnEntity,self,av,aH)if ok and blk then return nil end;return _origQUE(self,av,aH)end end;
 if CDOTA_Bot_Script.ActionPush_UseAbilityOnEntity then local _origPUE=CDOTA_Bot_Script.ActionPush_UseAbilityOnEntity;function CDOTA_Bot_Script:ActionPush_UseAbilityOnEntity(av,aH)if av==nil or av:IsHidden() then return nil end;local ok,blk=pcall(_shouldBlockSupportSpellOnEntity,self,av,aH)if ok and blk then return nil end;return _origPUE(self,av,aH)end end;

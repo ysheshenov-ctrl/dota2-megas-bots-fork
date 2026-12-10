@@ -42,3 +42,8 @@
 
 - Fix in-game role sync (optimal 5-role solver), remove pick-order scramble, rebalance hero position weights, and enforce real Dota draft order & team comp
 
+
+## [v0.1.2] - 2026-12-10
+
+- Prevent pos 4/5 supports from stealing core farm (attacks, spells, camps), reserve 1 Smoke of Deceit for humans, and add Smoke Gank Commander follow/protect/focus mode
+
