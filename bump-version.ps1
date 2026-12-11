@@ -26,12 +26,13 @@ $newContent = $newContent -replace 'Megas Fork v\d+\.\d+\.\d+', "Megas Fork v$ne
 [System.IO.File]::WriteAllText($verFile, $newContent, (New-Object System.Text.UTF8Encoding($false)))
 
 $cl = [System.IO.File]::ReadAllText($changelogFile, [System.Text.Encoding]::UTF8)
-$entry = "## [$tag] - $today`r`n`r`n- $Message`r`n`r`n"
-$marker = "---`r`n`r`n## ["
+$nl = if ($cl.Contains("`r`n")) { "`r`n" } else { "`n" }
+$entry = "## [$tag] - $today$nl$nl- $Message$nl$nl"
+$marker = "---$nl$nl## ["
 if ($cl.Contains($marker)) {
-    $cl = $cl.Replace($marker, "---`r`n`r`n" + $entry + "## [")
+    $cl = $cl.Replace($marker, "---$nl$nl" + $entry + "## [")
 } else {
-    $cl = $cl + "`r`n" + $entry
+    $cl = $cl + $nl + $entry
 }
 [System.IO.File]::WriteAllText($changelogFile, $cl, (New-Object System.Text.UTF8Encoding($false)))
 
