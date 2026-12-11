@@ -57,3 +57,8 @@
 
 - Fix draft timeout causing Dota 2 auto-random (track real pick-phase elapsed time, faster 1.7-2.7s bot picks, urgent fallback, and pcall guards)
 
+
+## [v0.1.5] - 2026-12-11
+
+- Set 20s human-first draft wait for all modes with rapid fallback picks, and add Ukrainian draft countdown banter
+

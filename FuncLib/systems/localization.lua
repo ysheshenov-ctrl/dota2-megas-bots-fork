@@ -1,7 +1,7 @@
 local a={}local b;if GetScriptDirectory()=='bots'then b=require('bots.FuncLib.systems.custom_loader')else b=require(GetScriptDirectory()..'/FuncLib/systems/custom_loader')end;local c='uk'local d={uk={
 welcome_msgs={
     "Ласкаво просимо в OHA — Megas Fork: ",
-    "Боти автоматично підлаштовуються під твій пік, синергії й контрпіки. Налаштування — у Customize/general.lua.",
+    "На драфті боти чекають тебе 20 сек, шкіряний — пікай першим, щоб вони зібрали синергії й контрпіки (інакше пікнуть самі).",
     "Пиши `!pos X`, щоб вручну помінятися позицією з ботом (`!pos 2` на мід, `!3pos 5` — 3-й бот на 5-ку).",
     "Мова ботів за замовчуванням — українська (`!sp uk`). Також доступні `!sp en`, `!sp zh`, `!sp ja`.",
     "Гарної катки, не розбий клавіатуру!"
