@@ -62,3 +62,8 @@
 
 - Set 20s human-first draft wait for all modes with rapid fallback picks, and add Ukrainian draft countdown banter
 
+
+## [v0.1.6] - 2026-12-12
+
+- Prevent Dota 2 auto-random in Turbo/AP by checking GetGameStateTimeRemaining() <= 7s during pick phase before 0:00
+
