@@ -52,3 +52,8 @@
 
 - Fix support freeze from AttackUnit override, add active support denies, and add instant tower-dive & laning ally rescue (including human players)
 
+
+## [v0.1.4] - 2026-12-11
+
+- Fix draft timeout causing Dota 2 auto-random (track real pick-phase elapsed time, faster 1.7-2.7s bot picks, urgent fallback, and pcall guards)
+
