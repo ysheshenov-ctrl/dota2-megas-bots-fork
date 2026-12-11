@@ -9,6 +9,10 @@
 
 ---
 
+## [v0.1.7] - 2026-12-12
+
+- Fix bots picking immediately without waiting: remove raw GameTime() absLim (already >16s after load/ban), guard GetGameStateTimeRemaining() with _sawHighStateTime + 8s min wait + phase-jump reset, and retry SelectHero on 0.5s
+
 ## [v0.1.6] - 2026-12-12
 
 - **Захист від авторандому Dota 2 у Turbo/AP (`hero_selection.lua`):** додано читання реального залишку часу фази піку через `GetGameStateTimeRemaining()`. Боти чекають гравця до `20` с, але гарантовано починають швидкий пік, коли на таймері фази піку лишається `<= 7.0` с (і `urgent` при `<= 6.5` с), плюс діагностичне логування `[DRAFT-PICK]`.
