@@ -9,6 +9,10 @@
 
 ---
 
+## [v0.1.8] - 2026-12-12
+
+- Fix Smoke of Deceit stock reservation: fix wrong module reference (e/f -> utils.IsHumanPlayerInTeam), use raw GetTeamPlayers(team, true), prevent Pos 4+5 same-tick double-buy (stock >= 2 for pos5, >= 3 for pos4), and add hard global ActionImmediate_PurchaseItem guard
+
 ## [v0.1.7] - 2026-12-12
 
 - Fix bots picking immediately without waiting: remove raw GameTime() absLim (already >16s after load/ban), guard GetGameStateTimeRemaining() with _sawHighStateTime + 8s min wait + phase-jump reset, and retry SelectHero on 0.5s
