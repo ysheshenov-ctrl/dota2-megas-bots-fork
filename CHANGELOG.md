@@ -9,6 +9,10 @@
 
 ---
 
+## [v0.1.9] - 2026-12-12
+
+- Fix Naga Siren / illusion hero 1v5 bug: deduplicate enemy illusions by PlayerID in GetRealEnemyHeroes, CountEnemyHeroesNear, WeAreStronger, mode_retreat_generic, and mode_attack_generic (plus prefer highest-HP real hero among duplicates)
+
 ## [v0.1.8] - 2026-12-12
 
 - Fix Smoke of Deceit stock reservation: fix wrong module reference (e/f -> utils.IsHumanPlayerInTeam), use raw GetTeamPlayers(team, true), prevent Pos 4+5 same-tick double-buy (stock >= 2 for pos5, >= 3 for pos4), and add hard global ActionImmediate_PurchaseItem guard
