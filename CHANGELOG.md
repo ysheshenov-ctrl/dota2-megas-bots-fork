@@ -9,6 +9,10 @@
 
 ---
 
+## [v0.1.10] - 2026-12-12
+
+- Make Pos 4/5 supports actively buy and use Smoke of Deceit throughout mid/late game (remove 10k NW and 2-empty-slot caps) while always leaving at least 1 smoke in shop for human
+
 ## [v0.1.9] - 2026-12-12
 
 - Fix Naga Siren / illusion hero 1v5 bug: deduplicate enemy illusions by PlayerID in GetRealEnemyHeroes, CountEnemyHeroesNear, WeAreStronger, mode_retreat_generic, and mode_attack_generic (plus prefer highest-HP real hero among duplicates)
