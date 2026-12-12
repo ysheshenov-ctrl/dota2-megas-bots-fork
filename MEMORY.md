@@ -3,26 +3,29 @@
 > Документ для швидкого відновлення контексту після `/compact` або в новій сесії.
 
 ## 1. Де лежить проєкт і як запускається
-- **Незалежний локальний Git-форк (активний у Dota 2 як `Local Dev Script`):**
-  `d:\SteamLibrary\steamapps\common\dota 2 beta\game\dota\scripts\vscripts\bots`
-- **Конфіг, який Dota 2 читає першим (`custom_loader.lua`):**
-  `d:\SteamLibrary\steamapps\common\dota 2 beta\game\dota\scripts\vscripts\game\Customize\general.lua`
-- **Папка Steam Workshop (активний workspace IDE, тримаємо в синці, але Steam може її перезаписувати):**
+- **Незалежний локальний Git-форк (безпечно поза Dota 2, щоб не заважав VAC):**
+  `d:\SteamLibrary\dota2-megas-fork`
+- **Увімкнути ботів перед bot-матчем (`Local Dev Script`):**
+  `d:\SteamLibrary\dota2-megas-fork\bots_on.bat` (копіює тільки чисті файли ботів без `.git` у `vscripts\bots`, не чіпаючи `vscripts\game\`)
+- **Очистити перед онлайн-грою з людьми (VAC-safe):**
+  `d:\SteamLibrary\dota2-megas-fork\vac_clean.bat` (прибирає `vscripts\bots` і `vscripts\game\Customize`)
+- **Папка Steam Workshop (активний workspace IDE, Steam може її перезаписувати або перевіряти):**
   `d:\SteamLibrary\steamapps\workshop\content\570\3246316298`
 - **Базова версія:** Open Hyper AI (OHA) `0.7.41`
-- **Поточна версія форку:** **`v0.1.6`** (`Megas Fork v0.1.6 (OHA 0.7.41)`)
-- **Гілка Git:** `main` (локальний репозиторій у `vscripts\bots`, теги `v0.1.0` .. `v0.1.6`)
+- **Поточна версія форку:** **`v0.1.10`** (`Megas Fork v0.1.10 (OHA 0.7.41)`)
+- **Гілка Git:** `main` (локальний репозиторій у `d:\SteamLibrary\dota2-megas-fork`, теги `v0.1.0` .. `v0.1.10`)
 
 ## 2. Правила розробки та версійності
 - **Мова спілкування з користувачем:** українська, лаконічно, без води.
 - **Локалізація ботів:** російську (`ru`) повністю видалено; дефолтна мова — українська (`uk`, аліас `ua`).
-- **Версійність:** кожна нова зміна/фіча у форку `vscripts\bots` збільшує патч-версію на `+0.0.1`, оновлює `FuncLib/systems/version.lua` та `CHANGELOG.md`, синхронізує `game\Customize`, робить commit і annotated tag `vX.Y.Z` через:
+- **Версійність:** кожна нова зміна/фіча у форку `d:\SteamLibrary\dota2-megas-fork` збільшує патч-версію на `+0.0.1`, оновлює `FuncLib/systems/version.lua` та `CHANGELOG.md`, робить commit і annotated tag `vX.Y.Z` через:
   ```powershell
   .\bump-version.ps1 -Message "Опис зміни"
   ```
+- **VAC-безпека:** НІКОЛИ не тримати `.git` або `vscripts\game\Customize` усередині `dota 2 beta`. Для тестів ботів запускати `bots_on.bat`, перед матчмейкінгом із людьми — `vac_clean.bat`.
 - **Кодування:** усі `.lua` файли суворо **UTF-8 без BOM** (критично для Dota 2 LuaJIT + кирилиця).
 - **Після кожної правки Lua:** проганяти PowerShell-аудит балансу `()`, `{}`, `[]`, `function|if|do` vs `end` та відсутності BOM.
-- **Синхронізація:** правки зручно робити в workspace `3246316298`, потім копіювати змінені файли в `vscripts\bots` (потрібен `BypassSandbox: true`, бо поза workspace) і запускати `bump-version.ps1`.
+- **Синхронізація:** правки робимо в workspace `3246316298` (або прямо у `d:\SteamLibrary\dota2-megas-fork`), копіюємо в `d:\SteamLibrary\dota2-megas-fork` і запускаємо `bump-version.ps1`.
 - **Не ламати:** у `FuncLib/data/team_names.lua` обов'язково зберегти `c.defaultPostfix = 'OHA'` та `c.maxTeamSize = 12` (перевіряється у `FretBots.lua` та `FretBots/Chat.lua`).
 
 ---

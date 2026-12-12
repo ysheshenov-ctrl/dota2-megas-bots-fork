@@ -36,11 +36,8 @@ if ($cl.Contains($marker)) {
 }
 [System.IO.File]::WriteAllText($changelogFile, $cl, (New-Object System.Text.UTF8Encoding($false)))
 
-# Sync Customize folder to vscripts\game\Customize if present
-$gameCustomize = Join-Path (Split-Path -Parent $repoRoot) "game\Customize"
-if (Test-Path (Split-Path -Parent $gameCustomize)) {
-    Copy-Item -Path (Join-Path $repoRoot "Customize\*") -Destination $gameCustomize -Recurse -Force
-}
+# Note: Never copy to vscripts\game\Customize (triggers VAC file integrity check in online matchmaking).
+# Use bots_on.bat to deploy clean scripts for Local Dev Bot matches and vac_clean.bat before online play.
 
 Push-Location $repoRoot
 try {
